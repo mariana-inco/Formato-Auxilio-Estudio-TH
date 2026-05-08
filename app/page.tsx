@@ -166,8 +166,51 @@ export default function Home() {
     }
   };
 
-  const onSubmit = (data: SolicitudAuxilioFormValues) => {
-    console.log(data);
+  const onSubmit = async (data: SolicitudAuxilioFormValues) => {
+    const formData = new FormData();
+
+    // Agregar campos
+    formData.append('tipoSolicitud', data.tipoSolicitud);
+    formData.append('cedulaSolicitante', data.cedulaSolicitante);
+    formData.append('solicitadoPor', data.solicitadoPor);
+    formData.append('cargo', data.cargo);
+    formData.append('fechaIngreso', data.fechaIngreso);
+    formData.append('salario', String(data.salario));
+    formData.append('tipoEstudios', data.tipoEstudios);
+    formData.append('programaCarrera', data.programaCarrera);
+    formData.append('universidadInstitucion', data.universidadInstitucion);
+    formData.append('fechaInicio', data.fechaInicio);
+    formData.append('semestresDuracion', String(data.semestresDuracion));
+    formData.append('horarioEstudios', data.horarioEstudios);
+    formData.append('valorMatricula', String(data.valorMatricula));
+    formData.append('valorAuxilioSolicitado', String(data.valorAuxilioSolicitado));
+
+    if (data.soportes && data.soportes.length > 0) {
+      formData.append('soportes', data.soportes[0]);
+    }
+
+    // Para console.log, crear un objeto con el nombre del archivo
+    const logData = {
+      ...data,
+      soportes: data.soportes?.item(0)?.name || null,
+    };
+
+    console.log('Datos del formulario:', JSON.stringify(logData, null, 2));
+
+    try {
+      const response = await fetch('/api/submit', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (response.ok) {
+        alert('Datos guardados en respuestas campos.json');
+      } else {
+        alert('Error al guardar');
+      }
+    } catch (error) {
+      console.error('Error:', error);
+    }
   };
 
   return (

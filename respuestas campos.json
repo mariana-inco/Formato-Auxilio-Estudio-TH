@@ -1,0 +1,17 @@
+{
+  "tipoSolicitud": "Solicitud",
+  "cedulaSolicitante": "2121212",
+  "solicitadoPor": "mariana",
+  "cargo": "desarrollo",
+  "fechaIngreso": "2026-05-08",
+  "salario": "30000000",
+  "tipoEstudios": "Tecnólogo",
+  "programaCarrera": "Ingeniería de sistemas",
+  "universidadInstitucion": "UNAD",
+  "fechaInicio": "2020-06-16",
+  "semestresDuracion": "5",
+  "horarioEstudios": "Diurno",
+  "valorMatricula": "400000000",
+  "valorAuxilioSolicitado": "233333333",
+  "soportes": "Guía para el desarrollo del componente práctico - Tarea 4 - Componente práctico - Prácticas simuladas.pdf"
+}
