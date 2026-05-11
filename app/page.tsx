@@ -169,47 +169,45 @@ export default function Home() {
   const onSubmit = async (data: SolicitudAuxilioFormValues) => {
     const formData = new FormData();
 
-    // Agregar campos
-    formData.append('tipoSolicitud', data.tipoSolicitud);
-    formData.append('cedulaSolicitante', data.cedulaSolicitante);
-    formData.append('solicitadoPor', data.solicitadoPor);
-    formData.append('cargo', data.cargo);
-    formData.append('fechaIngreso', data.fechaIngreso);
-    formData.append('salario', String(data.salario));
-    formData.append('tipoEstudios', data.tipoEstudios);
-    formData.append('programaCarrera', data.programaCarrera);
-    formData.append('universidadInstitucion', data.universidadInstitucion);
-    formData.append('fechaInicio', data.fechaInicio);
-    formData.append('semestresDuracion', String(data.semestresDuracion));
-    formData.append('horarioEstudios', data.horarioEstudios);
-    formData.append('valorMatricula', String(data.valorMatricula));
-    formData.append('valorAuxilioSolicitado', String(data.valorAuxilioSolicitado));
+    const camposFormulario: Array<[string, string]> = [
+      ["tipoSolicitud", data.tipoSolicitud],
+      ["cedulaSolicitante", data.cedulaSolicitante],
+      ["solicitadoPor", data.solicitadoPor],
+      ["cargo", data.cargo],
+      ["fechaIngreso", data.fechaIngreso],
+      ["salario", String(data.salario)],
+      ["tipoEstudios", data.tipoEstudios],
+      ["programaCarrera", data.programaCarrera],
+      ["universidadInstitucion", data.universidadInstitucion],
+      ["fechaInicio", data.fechaInicio],
+      ["semestresDuracion", String(data.semestresDuracion)],
+      ["horarioEstudios", data.horarioEstudios],
+      ["valorMatricula", String(data.valorMatricula)],
+      ["valorAuxilioSolicitado", String(data.valorAuxilioSolicitado)],
+    ];
 
-    if (data.soportes && data.soportes.length > 0) {
-      formData.append('soportes', data.soportes[0]);
+    for (const [nombre, valor] of camposFormulario) {
+      formData.append(nombre, valor);
     }
 
-    // Para console.log, crear un objeto con el nombre del archivo
-    const logData = {
-      ...data,
-      soportes: data.soportes?.item(0)?.name || null,
-    };
-
-    console.log('Datos del formulario:', JSON.stringify(logData, null, 2));
+    const archivoSoporte = data.soportes?.item(0);
+    if (archivoSoporte) {
+      formData.append("soportes", archivoSoporte);
+    }
 
     try {
-      const response = await fetch('/api/submit', {
-        method: 'POST',
+      const response = await fetch("/api/submit", {
+        method: "POST",
         body: formData,
       });
 
       if (response.ok) {
-        alert('Datos guardados en respuestas campos.json');
+        alert("Datos guardados en respuestas campos.json");
       } else {
-        alert('Error al guardar');
+        alert("Error al guardar");
       }
     } catch (error) {
-      console.error('Error:', error);
+      console.error("Error:", error);
     }
   };
 
@@ -217,28 +215,28 @@ export default function Home() {
     <main className="min-h-screen bg-zinc-100 px-4 py-8 text-zinc-900">
       <section className="mx-auto w-full max-w-6xl rounded-lg border border-zinc-300 bg-white p-6 sm:p-8">
         <header className="border-b border-zinc-200 pb-4">
-          <div className="flex flex-col gap-1">
-            <p className="text-sm font-semibold tracking-wide">DROMOS</p>
-            <p className="text-sm text-zinc-600">GESTIÓN DE TALENTO HUMANO</p>
-            <h1 className="text-xl font-semibold">
-              SOLICITUD DE AUXILIO DE ESTUDIO
-            </h1>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex flex-col gap-1">
+              <p className="text-sm font-semibold tracking-wide">DROMOS</p>
+              <p className="text-sm text-zinc-600">GESTIÓN DE TALENTO HUMANO</p>
+              <h1 className="text-xl font-semibold">
+                SOLICITUD DE AUXILIO DE ESTUDIO
+              </h1>
+            </div>
+            <div className="grid gap-2 text-sm text-zinc-600 sm:ml-auto sm:shrink-0 sm:text-right">
+              <p>
+                Código:{" "}
+                <span className="font-medium text-zinc-900">GTH-F024</span>
+              </p>
+              <p>
+                Fecha:{" "}
+                <span className="font-medium text-zinc-900">2026-07-23</span>
+              </p>
+              <p>
+                Versión: <span className="font-medium text-zinc-900">04</span>
+              </p>
+            </div>
           </div>
-
-          <dl className="mt-4 grid gap-3 text-sm text-zinc-700 sm:grid-cols-3">
-            <div>
-              <dt className="font-medium">Código</dt>
-              <dd>GTH-F024</dd>
-            </div>
-            <div>
-              <dt className="font-medium">Fecha</dt>
-              <dd>2025-12-10</dd>
-            </div>
-            <div>
-              <dt className="font-medium">Versión</dt>
-              <dd>04</dd>
-            </div>
-          </dl>
         </header>
 
         <form className="mt-6 space-y-6" onSubmit={handleSubmit(onSubmit)} noValidate>

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Solicitud de Auxilio de Estudio | DROMOS",
-  description: "Formulario de solicitud de auxilio de estudio de DROMOS",
+  description: "Formulario de solicitud de auxilio d  estudio de DROMOS",
 };
 
 export default function RootLayout({
