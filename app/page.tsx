@@ -230,7 +230,7 @@ export default function Home() {
               </p>
               <p>
                 Fecha:{" "}
-                <span className="font-medium text-zinc-900">2026-07-23</span>
+                <span className="font-medium text-zinc-900">2026-05-09</span>
               </p>
               <p>
                 Versión: <span className="font-medium text-zinc-900">04</span>
